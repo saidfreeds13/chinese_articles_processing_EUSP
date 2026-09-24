@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 import re
 import jieba
 import openpyxl
+import seaborn as sns
 
 # data cleaning 
 
@@ -33,6 +34,8 @@ def clean(data):
     '重庆': 'Chongqing'
 }
     df["province_en"] = df['location_province'].map(province_en)
+    df = df[['aid', 'year_publish','province_en', 'location_province','matched_keyword','title', 'content_html','channel_category',
+              'image_count', 'total_item_num', "content_fetched_at"]]
 
     return df
 
@@ -112,7 +115,7 @@ def count_words_sentences(text: str):
 
     return phrase_count, sentence_count, char_count
 
-def add_counts_zh(df, text_c:str):
+def add_counts(df, text_c:str):
     
     texts = df[text_c].apply(build_full_text)
     counts = texts.apply(count_words_sentences)
@@ -121,6 +124,8 @@ def add_counts_zh(df, text_c:str):
     df["phrase_count"] = counts.str[0]
     df["sentence_count"] = counts.str[1]
     df["plain_text"] = texts  
+    print(f"Rows with text : {(df['plain_text'].str.len() > 0).sum()} / {len(df)}"),
+    print(f"Avg length     : {df['plain_text'].str.len().mean():.0f} chars")
     return df
 
 
@@ -140,3 +145,26 @@ def stats(data, type: str = ["table", "hist"], column: str | None = None):
            plt.tight_layout()
            plt.show()
     return res
+
+def counts_hists(data):
+    columns = ["chars_count", "phrase_count", "sentence_count"]
+
+    fig, axes = plt.subplots(
+        nrows=3,
+        ncols=1,
+        figsize=(10, 14)
+    )
+
+    for ax, column in zip(axes, columns):
+        sns.histplot(
+            data=data,
+            x=column,
+            bins=70,
+            ax=ax
+        )
+        ax.set_title(column)
+        ax.set_xlabel(column)
+        ax.set_ylabel("Frequency")
+
+    plt.tight_layout()
+    plt.show()
