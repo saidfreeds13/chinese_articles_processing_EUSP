@@ -34,7 +34,7 @@ def clean(data):
     '重庆': 'Chongqing'
 }
     df["province_en"] = df['location_province'].map(province_en)
-    df = df[['aid', 'year_publish','province_en', 'location_province','matched_keyword','title', 'content_html','channel_category',
+    df = df[['aid', "url", 'year_publish','province_en', 'location_province','matched_keyword','title', 'content_html','channel_category',
               'image_count', 'total_item_num', "content_fetched_at"]]
 
     return df
