@@ -1,8 +1,6 @@
 import pandas as pd
 import seaborn as sns
-import numpy as np
 import matplotlib.pyplot as plt
-import geopandas as gpd
 from bs4 import BeautifulSoup
 import re
 import jieba
