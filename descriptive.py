@@ -225,9 +225,15 @@ def outliers(data):
     data["is_out"] = data["aid"].isin(all_outliers)
     data["is_out_up"] = data["aid"].isin(outliers_upper["aid"])
     data["is_out_low"] = data["aid"].isin(outliers_lower["aid"])
-    print(f'Number of upper outliers: {len(outliers_upper)} \n Number of lower outliers: {len(outliers_lower)}')
+    print(f'Number of upper outliers: {len(outliers_upper)}\nNumber of lower outliers: {len(outliers_lower)}')
 
 def visio_space_time(data):
+    """
+    The results depict:  
+    1 - how many posts were published by province and year   
+    2 - how many posts were published by province  
+    3 - the average size of published posts by year  
+    """
 
     fig, ax = plt.subplots(figsize=(15, 8))
     sns.boxplot(data=data, y= "year_publish", x = "province_en", ax =ax)
