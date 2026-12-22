@@ -206,8 +206,7 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     axes = axes.flatten()
 
     for i, (words, label) in enumerate(zip(multilingual, topic_labels)):
-        #scores = list(range(5, 0, -1))
-        scores = list(range(6, 0, -1))
+        scores = list(range(5, 0, -1))
         df_w   = pd.DataFrame({'word': words, 'score': scores})
         alpha  = 0.35 #if i in NOISE else 0.88
         sns.barplot(data=df_w, y='word', x='score',
@@ -228,8 +227,6 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     plt.tight_layout()
     plt.savefig("topic_words.png", dpi=150, bbox_inches='tight')
     plt.show()
-
-
 
 
 def heatmap_topics(dataset_articles, training_d, topic_labels, ctm): 
