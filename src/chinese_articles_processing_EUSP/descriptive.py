@@ -228,14 +228,14 @@ def outliers(data):
 def visio_space_time(data):
     """
     The results depict:  
-    1 - how many posts were published by province and year   
+    1 - how published posts are distributed by province and year   
     2 - how many posts were published by province  
     3 - the average size of published posts by year  
     """
 
     fig, ax = plt.subplots(figsize=(15, 8))
     sns.boxplot(data=data, y= "year_publish", x = "province_en", ax =ax)
-    ax.set_title("Кол-во постов по провинциям во времени",  fontweight = "bold", fontsize = "large")
+    ax.set_title("Распределение постов по провинциям во времени",  fontweight = "bold", fontsize = "large")
     ax.set_xlabel("Провинция")
     ax.set_ylabel("Год публикации")
 
