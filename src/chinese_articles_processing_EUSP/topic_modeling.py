@@ -5,7 +5,7 @@ from contextualized_topic_models.utils.preprocessing import WhiteSpacePreprocess
 tp = TopicModelDataPreparation("uer/sbert-base-chinese-nli")
 
 from IPython.utils import io
-
+from transformers import set_seed
 import pandas as pd # data processing
 import numpy as np
 import matplotlib.pyplot as plt
@@ -126,4 +126,46 @@ def tokenize_zh_only(text: str, min_word_length: int = 2, remove_stopwords: bool
         tokens.append(word)
 
     return " ".join(tokens)
+
+def ctm_run(trained_dataset, topics_num: int, epochs_num: int, batch_size_n: int):
+    """
+    
+    
+    Returns:
+        ctm model: an object  
+        list of clustered words: a list 
+
+    """
+    set_seed(10)
+    specs = CombinedTM(
+        bow_size= trained_dataset.X_bow.shape[1],
+        contextual_size=768,
+        n_components=topics_num,
+        num_epochs=epochs_num,
+        batch_size=batch_size_n
+        )
+    specs.fit(trained_dataset)
+    
+    return specs, specs.get_topic_lists(topics_num)
+
+
+def tokenization(df: pd.DataFrame, text_col: str = "plain_text"):
+    """
+    Returns:
+        dataset: trained dataset with embeddings and BoW
+    """
+    
+    tp = TopicModelDataPreparation("uer/sbert-base-chinese-nli")
+    
+    docs_context = [tokenize_zh_only(doc) for doc in df[text_col]]
+    docs_bow = [" ".join(tokenize_zh_advanced(doc)) for doc in df[text_col]]
+    docs_bow[0]
+
+    with io.capture_output():
+        training_dataset = tp.fit(
+            text_for_contextual=docs_context,
+            text_for_bow=docs_bow
+        )
+
+    return training_dataset
 
