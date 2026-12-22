@@ -10,8 +10,8 @@ def translate(text):
         for t in text
     ]
     
-    results_en = client.translate_text(text, target_lang="EN-US")
-    results_ru = client.translate_text(text, target_lang="RU")
+    results_en = client.translate_text(formatted_topics, target_lang="EN-US")
+    results_ru = client.translate_text(formatted_topics, target_lang="RU")
     
     return pd.DataFrame({
         "Topic": range(len(formatted_topics)),
