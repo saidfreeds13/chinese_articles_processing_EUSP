@@ -143,7 +143,8 @@ def ctm_run(trained_dataset, topics_num: int, epochs_num: int, batch_size_n: int
         contextual_size=768,
         n_components=topics_num,
         num_epochs=epochs_num,
-        batch_size=batch_size_n
+        batch_size=batch_size_n,
+        num_workers=0
         )
     specs.fit(trained_dataset)
     
