@@ -3,7 +3,7 @@ from contextualized_topic_models.utils.data_preparation import TopicModelDataPre
 from contextualized_topic_models.utils.preprocessing import WhiteSpacePreprocessing
 
 tp = TopicModelDataPreparation("uer/sbert-base-chinese-nli")
-
+from mplfonts import use_font
 from IPython.utils import io
 from transformers import set_seed
 import pandas as pd # data processing
@@ -176,14 +176,7 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     Args:
         topics_multilingua: translated with lingua
     """
-    plt.rcParams['font.sans-serif'] = [
-            'Noto Sans CJK SC',
-            'SimHei',
-            'PingFang SC',
-            'WenQuanYi Micro Hei',
-            'DejaVu Sans'
-        ]
-    plt.rcParams['axes.unicode_minus'] = False
+
 
 
     topic_words_zh = [item.split(",") for item in topics_multilingua['Original']]
@@ -208,6 +201,9 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     [f"{en}\n{zh}\n{ru}" for zh, en, ru in zip(zw, ew, ru)]
     for zw, ew, ru in zip(topic_words_zh, topic_words_en, russian_topics)
 ]
+
+    
+    use_font("Noto Sans CJK SC") 
 
     fig, axes = plt.subplots(2, 3, figsize=(20, 20))
     axes = axes.flatten()

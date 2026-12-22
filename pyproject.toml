@@ -24,5 +24,6 @@ dependencies = [
     "shapely>=2.0.0", 
     "deepl==2.1.0",
     "contextualized-topic-models==2.6.1", 
-    "sentence_transformers==6.1.0"
+    "sentence_transformers==6.1.0",
+    "mplfonts==0.0.11"
 ]
