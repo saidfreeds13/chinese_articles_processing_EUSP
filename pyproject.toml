@@ -24,7 +24,7 @@ dependencies = [
     "scipy>=1.11.0",
     "seaborn>=0.13.0",
     "shapely>=2.0.0", 
-    "deepl>=2.1.0",
+    "deepl",
     "contextualized-topic-models>=2.6.1", 
     "sentence_transformers>=6.1.0"
 ]
