@@ -14,6 +14,7 @@ import seaborn as sns
 import re
 import jieba
 import jieba.posseg as pseg
+import pickle
 import warnings
 import logging
 import urllib.request
@@ -149,7 +150,7 @@ def ctm_run(trained_dataset, topics_num: int, epochs_num: int, batch_size_n: int
     return specs, specs.get_topic_lists(topics_num)
 
 
-def tokenization(df: pd.DataFrame, text_col: str = "plain_text"):
+def tokenization_training(df: pd.DataFrame, text_col: str = "plain_text"):
     """
     Returns:
         dataset: trained dataset with embeddings and BoW
@@ -169,3 +170,81 @@ def tokenization(df: pd.DataFrame, text_col: str = "plain_text"):
 
     return training_dataset
 
+def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
+    """
+    Args:
+        topics_multilingua: translated with lingua
+    """
+
+    topic_words_zh = [item.split(",") for item in topics_multilingua['Original']]
+    topic_words_en = [item.split(",") for item in topics_multilingua['English']]
+    russian_topics = [item.split(",") for item in topics_multilingua['Russian']]
+
+    colors = [
+    '#2ECC71',  # T0  CER light green
+    '#378ADD',  # T1  HIT blue
+    '#E74C3C',  # T2  construction red
+    '#D4537E',  # T3  HIT pink
+    '#E67E22',  # T4  construction amber
+    '#D85A30', 
+    '#1D9E75',  # T6  heritage green
+    '#BBBBBB',  # T7  noise
+    '#BBBBBB',  # T8  noise
+    '#BBBBBB', # T5  campus orange
+    ]   
+    prop = fm.FontProperties()
+
+    multilingual = [
+    [f"{en}\n{zh}\n{ru}" for zh, en, ru in zip(zw, ew, ru)]
+    for zw, ew, ru in zip(topic_words_zh, topic_words_en, russian_topics)
+]
+
+    fig, axes = plt.subplots(2, 3, figsize=(20, 20))
+    axes = axes.flatten()
+
+    for i, (words, label) in enumerate(zip(multilingual, topic_labels)):
+        #scores = list(range(5, 0, -1))
+        scores = list(range(6, 0, -1))
+        df_w   = pd.DataFrame({'word': words, 'score': scores})
+        alpha  = 0.35 #if i in NOISE else 0.88
+        sns.barplot(data=df_w, y='word', x='score',
+                    ax=axes[i], color=colors[i], alpha=alpha)
+        axes[i].set_title(f"T{i}: {label}", fontsize=8.5, fontweight='bold',
+                        color='#999999') #if i in NOISE else 'black', pad=8)
+        axes[i].set_xlabel("Rank", fontsize=8)
+        axes[i].set_ylabel("")
+        axes[i].tick_params(axis='y', labelsize=8)
+        for lbl in axes[i].get_yticklabels():
+            lbl.set_fontproperties(prop)
+        #if i in NOISE:
+            #axes[i].set_facecolor('#F6F6F6')
+        sns.despine(ax=axes[i])
+
+    plt.suptitle(f"Top 5 words per topic — CTM ({len(topic_words_zh)} topics)\nHarbin CER Quarter Renovation · WeChat corpus",
+                fontsize=13, fontweight='bold', y=1.02)
+    plt.tight_layout()
+    plt.savefig("topic_words.png", dpi=150, bbox_inches='tight')
+    plt.show()
+
+
+
+
+def heatmap_topics(dataset_articles, training_d, topic_labels, ctm): 
+
+    predictions = ctm.get_thetas(training_d)
+    df1 = pd.DataFrame(predictions, columns=topic_labels)
+    df1["year"] = dataset_articles["year_publish"]
+    yearly = df1.groupby("year")[topic_labels].mean()
+
+    fig, ax = plt.subplots(figsize=(14, 5))
+    sns.heatmap(
+        yearly.T,
+        cmap="YlOrRd",
+        ax=ax,
+        linewidths=0.5,
+        linecolor='white',
+        annot=True,
+        fmt=".2f",
+        annot_kws={"size": 8},
+        yticklabels=[f"T{i}: {topic_labels[i]}" for i in range(len(topic_labels))]
+    )
