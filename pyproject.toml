@@ -8,8 +8,6 @@ version = "0.1.0"
 
 dependencies = [
     "beautifulsoup4>=4.12.0",
-    "folium>=0.15.0",
-    "geopandas>=0.14.0",
     "geopy>=2.4.0",
     "jieba>=0.42.1",
     "mapclassify>=2.6.0",
@@ -24,7 +22,7 @@ dependencies = [
     "scipy>=1.11.0",
     "seaborn>=0.13.0",
     "shapely>=2.0.0", 
-    "deepl",
-    "contextualized-topic-models>=2.6.1", 
-    "sentence_transformers>=6.1.0"
+    "deepl==2.1.0",
+    "contextualized-topic-models==2.6.1", 
+    "sentence_transformers==6.1.0"
 ]
