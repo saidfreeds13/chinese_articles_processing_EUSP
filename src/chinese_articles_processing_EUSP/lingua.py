@@ -1,9 +1,8 @@
 import deepl
 
+translator = deepl.Translator("1ac52d15-5f74-494c-8795-66da3c660e98:fx")
 
 def translate(text):
-    api = input("Input API:")
-    translator = deepl.Translator(api)
     results_en = translator.translate_text(text, target_lang="EN-US")
     results_ru = translator.translate_text(text, target_lang="RU")
     
