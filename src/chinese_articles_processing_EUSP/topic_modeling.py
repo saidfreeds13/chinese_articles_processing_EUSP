@@ -176,6 +176,15 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     Args:
         topics_multilingua: translated with lingua
     """
+    plt.rcParams['font.sans-serif'] = [
+            'Noto Sans CJK SC',
+            'SimHei',
+            'PingFang SC',
+            'WenQuanYi Micro Hei',
+            'DejaVu Sans'
+        ]
+    plt.rcParams['axes.unicode_minus'] = False
+
 
     topic_words_zh = [item.split(",") for item in topics_multilingua['Original']]
     topic_words_en = [item.split(",") for item in topics_multilingua['English']]
