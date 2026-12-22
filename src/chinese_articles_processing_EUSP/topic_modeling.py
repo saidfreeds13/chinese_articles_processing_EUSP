@@ -202,9 +202,6 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     for zw, ew, ru in zip(topic_words_zh, topic_words_en, russian_topics)
 ]
 
-    
-    use_font("Noto Sans CJK SC") 
-
     fig, axes = plt.subplots(2, 3, figsize=(20, 20))
     axes = axes.flatten()
 
