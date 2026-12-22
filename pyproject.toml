@@ -1,6 +1,11 @@
-[chinese_art_proc_project]
-name = "chinese_art_proc"
+[build-system]
+requires=["setuptools]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chinese_art_proc_project"
 version = "0.1.0"
+
 dependencies = [
     "beautifulsoup4>=4.12.0",
     "folium>=0.15.0",
