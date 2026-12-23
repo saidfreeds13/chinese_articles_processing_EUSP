@@ -153,6 +153,12 @@ def ctm_run(trained_dataset, topics_num: int, epochs_num: int, batch_size_n: int
 
 def tokenization_training(df: pd.DataFrame, text_col: str = "plain_text"):
     """
+    Perfoms tokenization and training with chinese embeddings and BoW
+    
+    Args:
+        df: dataframe with articles
+        text_col: a column inside a df with plain text
+    
     Returns:
         dataset: trained dataset with embeddings and BoW
     """
@@ -173,10 +179,28 @@ def tokenization_training(df: pd.DataFrame, text_col: str = "plain_text"):
 
 def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     """
-    Args:
-        topics_multilingua: translated with lingua
-    """
 
+    Args:
+        topics_multilingua: translated dataframe with topics
+        topic_labels: a list of strings with titles for each cluster of words (ctm results)   
+
+    Returns: 
+        A plot of ranked words inside each topic
+
+    Examples:
+        ```
+            topic_labels = [
+                "REnov",    # T0  ← key
+                "Harbin",    # T1  ← key
+                ]
+        ```
+    """
+    warnings.filterwarnings("ignore", category=UserWarning)
+    prop = fm.FontProperties(family='Noto Sans CJK SC')
+    font_name = 'Noto Sans CJK SC'
+
+    plt.rcParams['font.sans-serif'] = [font_name, 'Noto Sans CJK SC', 'DejaVu Sans']
+    plt.rcParams['axes.unicode_minus'] = False
 
 
     topic_words_zh = [item.split(",") for item in topics_multilingua['Original']]
@@ -229,8 +253,25 @@ def ranked_topics(topics_multilingua: pd.DataFrame, topic_labels: list ):
     plt.show()
 
 
-def heatmap_topics(dataset_articles, training_d, topic_labels, ctm): 
+def heatmap_topics(dataset_articles: pd.DataFrame, training_d, topic_labels, ctm): 
+    
+    """
+    Constructs a heatmap plot of topics intensity across time. 
 
+    **!Note** that the initial dataset_articles must contain a column named "year_publish" 
+    which is automatically created when applying cleaning function from the descriptive module
+
+    
+    Args:
+        dataset_articles: the initial dataset with articles
+        training_d: training dataset (tokenized embeddings with BoW), resulting from *tokenization_training* function
+        ctm: ctm-object from *ctm_run* function
+        topic_labels: topic titles for a specific ctm run
+
+    Returns:
+        A temporal heatmap of topic intensity through years
+
+    """
     predictions = ctm.get_thetas(training_d)
     df1 = pd.DataFrame(predictions, columns=topic_labels)
     df1["year"] = dataset_articles["year_publish"]
